@@ -1,0 +1,54 @@
+﻿@model MVCPractice.Models.Question5
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Question 5</h2>
+@using (Html.BeginForm("Index", "Question5", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(q => q.Name)
+        @Html.TextBoxFor(q => q.Name, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div>
+        @Html.LabelFor(q => q.Gender, "Gender") <br />
+        @Html.RadioButtonFor(q => q.Gender, "Male") Male
+        @Html.RadioButtonFor(q => q.Gender, "Female") Female
+    </div>
+
+    <div>
+        @Html.LabelFor(q => q.Experience)
+        @Html.TextBoxFor(q => q.Experience, new { type = "number", @class = "form-control", required = "required" })
+    </div>
+
+    <div>
+        @Html.LabelFor(q => q.Designation)
+        @Html.DropDownListFor(q => q.Designation, new SelectList(ViewBag.Designation, "Value", "Text", Model?.Designation), new { @class = "form-control" })
+    </div>
+
+    <div>
+        @Html.LabelFor(q => q.Salary, "Salary")
+        @Html.TextBoxFor(q => q.Salary, new { type = "number", @class = "form-control", required = "required" })
+    </div>
+
+    <br />
+    <div>
+        <input type="submit" value="Submit" class="btn btn-primary" />
+    </div>
+
+    if (ViewBag.IsDisplay)
+    {
+        <hr />
+        <div>
+            <h3>Result</h3>
+            Name : @Model.Name <br />
+            Gender : @Model.Gender <br />
+            Experience : @Model.Experience <br />
+            Designation : @Model.Designation <br />
+            Salary : @Model.Salary <br />
+            Bonus : @Model.Bonus <br />
+            Net Salary : @Model.NetSalary <br />
+        </div>
+    }
+}

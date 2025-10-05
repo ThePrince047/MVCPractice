@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "Number Operations";
+    string selectedOperation = ViewBag.SelectedOperation as string;
+}
+
+<h2>Question 3</h2>
+
+<form action="~/Question3/Index" method="post">
+    <div class="form-group">
+        <label for="num">Enter Number :</label>
+        <input type="number" name="num" value="@ViewBag.num" class="form-control" required />
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label>Select Operation:</label><br />
+        <input type="radio" name="operation" value="OddEven" required /> Odd / Even <br />
+        <input type="radio" name="operation" value="PosNeg" /> Positive / Negative <br />
+        <input type="radio" name="operation" value="Square" /> Square <br />
+        <input type="radio" name="operation" value="Factorial" /> Factorial
+    </div>
+    <br />
+
+    <div class="form-group">
+        <input type="submit" value="Submit" class="btn btn-primary" />
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label for="output">Answer :</label>
+        <input type="text" name="output" class="form-control" value="@ViewBag.Output" readonly />
+    </div>
+</form>

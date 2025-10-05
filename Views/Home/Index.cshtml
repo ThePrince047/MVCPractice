@@ -1,0 +1,34 @@
+﻿@model MVCPractice.Models.Question1
+
+<h2>Question 1</h2>
+@using (Html.BeginForm("Index", "Home", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(m => m.FirstName, "First Name")
+        @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control"})
+    </div>
+    <br />
+    <div>
+        @Html.LabelFor(m => m.MiddleName, "Middle Name")
+        @Html.TextBoxFor(m => m.MiddleName, new { @class = "form-control" })
+    </div>
+    <br />
+    <div>
+        @Html.LabelFor(m => m.LastName,"Last Name")
+        @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+    </div><br /><div>
+        <input type="submit" value="Submit" class="btn btn-primary"/>
+    </div>
+
+    if (ViewBag.IsDisplay)
+    {
+        <hr />
+        <div>
+            <h2>Output</h2>
+            First Name : @Model.FirstName <br />
+            Middle Name : @Model.MiddleName <br />
+            Last Name : @Model.LastName <br />
+            Full Name : @Model.Output 
+        </div>
+    }
+}

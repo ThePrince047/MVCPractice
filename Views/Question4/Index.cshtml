@@ -1,0 +1,54 @@
+﻿@model MVCPractice.Models.Question4
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Question 4</h2>
+@using (Html.BeginForm("Index", "Question4", FormMethod.Post))
+{
+    <div>
+        @Html.LabelFor(q => q.Name)
+        @Html.TextBoxFor(q => q.Name, new { @class = "form-control", required = "required" })
+
+    </div>
+    <div>
+        @Html.LabelFor(q => q.Semester)
+        @Html.TextBoxFor(q => q.Semester, new { type = "number",min=1,max=6, @class = "form-control" , required="required"})
+    </div>
+    <div>
+        @Html.LabelFor(q => q.Class)
+        @Html.DropDownListFor(q => q.Class, new SelectList(ViewBag.Division, "Value", "Text", Model?.Class), new { @class = "form-control" })
+    </div>
+    <div>
+        @Html.LabelFor(q => q.Sub1, "Subject 1")
+        @Html.TextBoxFor(q => q.Sub1, new { type = "number", min = 1, max = 100, @class = "form-control" })
+    </div>
+    <div>
+        @Html.LabelFor(q => q.Sub2, "Subject 2")
+        @Html.TextBoxFor(q => q.Sub2, new { type = "number", min = 1, max = 100, @class = "form-control" })
+    </div>
+    <div>
+        @Html.LabelFor(q => q.Sub3, "Subject 3")
+        @Html.TextBoxFor(q => q.Sub3, new { type = "number", min = 1, max = 100, @class = "form-control" })
+    </div>
+    <br />
+    <div>
+        <input type="submit" value="Submit" class="btn btn-primary" />
+    </div>
+
+    if (ViewBag.IsDisplay)
+    {
+        <hr />
+        <div>
+            <h3>Result</h3>
+            Name : @Model.Name <br />
+            Semester : @Model.Semester <br />
+            Division : @Model.Class <br />
+            Subject 1 : @Model.Sub1 <br />
+            Subject 2 : @Model.Sub2 <br />
+            Subject 3 : @Model.Sub3 <br />
+            Total : @Model.Total <br />
+            Percentage : @Model.Percentage <br />
+        </div>
+    }
+}

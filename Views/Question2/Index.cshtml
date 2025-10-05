@@ -1,0 +1,24 @@
+﻿<h2>Question 2</h2>
+<form action="~/Question2/Index" method="post">
+    <div>
+        <label for="num1">Enter Number 1 :</label>
+        <input type="number" name="num1" value="@ViewBag.num1" class="form-control" required/>
+    </div>
+    <br />
+    <div>
+        <label for="num2">Enter Number 2 :</label>
+        <input type="number" name="num2" value="@ViewBag.num2" class="form-control" required/>
+    </div>
+    <br />
+    <div >
+        <button type="submit" value="Add" name="operation" class="btn btn-primary">+</button>&nbsp;
+        <button type="submit" value="Sub" name="operation" class="btn btn-info">-</button> &nbsp;
+        <button type="submit" value="Mul" name="operation"  class="btn btn-warning">*</button>&nbsp;
+        <button type="submit" value="Div" name="operation" class="btn btn-dark">/</button>&nbsp;
+    </div>
+    <br />
+    <div>
+        <label for="output">Answer :</label>
+        <input type="text" name="output" class="form-control" value="@ViewBag.Output" disabled/>
+    </div>
+</form> 
